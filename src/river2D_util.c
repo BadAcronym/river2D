@@ -16,10 +16,10 @@ void rvLoadConfig
         RV_ERROR("*config is nullptr.");
         return;
     }
-    u32 parsedWidth_canvas  = 0;
-    u32 parsedHeight_canvas = 0;
-    u32 parsedWidth_window  = 0;
-    u32 parsedHeight_window = 0;
+    u32 parsedWidthCanvas  = 0;
+    u32 parsedHeightCanvas = 0;
+    u32 parsedWidthWindow  = 0;
+    u32 parsedHeightWindow = 0;
 
     StringView codePath = pdCstrSV(RV_CONFIG_PATH);
     u08        code     = pdVerifyPath(codePath);
@@ -40,8 +40,8 @@ void rvLoadConfig
             buffer.data = buf;
             buffer.size = bufsize;
 
-            StringView FPS_sv  = pdCstrSV("showFPS");
-            const char* fpsloc = pdSVFind(FPS_sv, buffer);
+            StringView  fpsSV  = pdCstrSV("showFPS");
+            const char* fpsloc = pdSVFind(fpsSV, buffer);
             if(fpsloc)
             {
                 bool foundShowFps = *(fpsloc + 9) == '1' || *(fpsloc + 9) == 't';
@@ -54,103 +54,103 @@ void rvLoadConfig
                 continue;
             }
 
-            StringView cwidth_sv  = pdCstrSV("canvas_width");
-            const char* cwidthloc = pdSVFind(cwidth_sv, buffer);
-            if(cwidthloc)
+            StringView  cWidthSV  = pdCstrSV("canvas_width");
+            const char* cWidthloc = pdSVFind(cWidthSV, buffer);
+            if(cWidthloc)
             {
                 for(u32 i = 0; i < bufsize; ++i)
                 {
-                    if(cwidthloc + 14 + i - buf > bufsize)
+                    if(cWidthloc + 14 + i - buf > bufsize)
                     {
                         break;
                     }
 
-                    char digit = *(cwidthloc + 14 + i);
+                    char digit = *(cWidthloc + 14 + i);
                     if(digit < 0x30 || digit > 0x39)
                     {
                         break;
                     }
-                    parsedWidth_canvas *= 10;
-                    parsedWidth_canvas += (u32)(digit - 0x30);
+                    parsedWidthCanvas *= 10;
+                    parsedWidthCanvas += (u32)(digit - 0x30);
                 }
 
-                RV_DEBUG("parsed result: canvas_width: %u", parsedWidth_canvas);
-                config->canvasWidth = parsedWidth_canvas;
+                RV_DEBUG("parsed result: canvasWidth: %u", parsedWidth_canvas);
+                config->canvasWidth = parsedWidthCanvas;
                 continue;
             }
 
-            StringView cheight_sv  = pdCstrSV("canvas_height");
-            const char* cheightloc = pdSVFind(cheight_sv, buffer);
-            if(cheightloc)
+            StringView  cHeightSV  = pdCstrSV("canvasHeight");
+            const char* cHeightloc = pdSVFind(cHeightSV, buffer);
+            if(cHeightloc)
             {
                 for(u32 i = 0; i < bufsize; ++i)
                 {
-                    if(cheightloc + 15 + i - buf > bufsize)
+                    if(cHeightloc + 15 + i - buf > bufsize)
                     {
                         break;
                     }
 
-                    char digit = *(cheightloc + 15 + i);
+                    char digit = *(cHeightloc + 15 + i);
                     if(digit < 0x30 || digit > 0x39)
                     {
                         break;
                     }
-                    parsedHeight_canvas *= 10;
-                    parsedHeight_canvas += (u32)(digit - 0x30);
+                    parsedHeightCanvas *= 10;
+                    parsedHeightCanvas += (u32)(digit - 0x30);
                 }
 
-                RV_DEBUG("parsed result: canvas_height: %u", parsedHeight_canvas);
-                config->canvasHeight = parsedHeight_canvas;
+                RV_DEBUG("parsed result: canvasHeight: %u", parsedHeightCanvas);
+                config->canvasHeight = parsedHeightCanvas;
                 continue;
             }
 
-            StringView wwidth_sv  = pdCstrSV("window_width");
-            const char* wwidthloc = pdSVFind(wwidth_sv, buffer);
-            if(wwidthloc && (wwidthloc + 14 - buf) < bufsize)
+            StringView  wWidthSV  = pdCstrSV("windowWidth");
+            const char* wWidthloc = pdSVFind(wWidthSV, buffer);
+            if(wWidthloc && (wWidthloc + 14 - buf) < bufsize)
             {
                 for(u32 i = 0; i < bufsize; ++i)
                 {
-                    if(wwidthloc + 14 + i - buf > bufsize)
+                    if(wWidthloc + 14 + i - buf > bufsize)
                     {
                         break;
                     }
 
-                    char digit = *(wwidthloc + 14 + i);
+                    char digit = *(wWidthloc + 14 + i);
                     if(digit < 0x30 || digit > 0x39)
                     {
                         break;
                     }
-                    parsedWidth_window *= 10;
-                    parsedWidth_window += (u32)(digit - 0x30);
+                    parsedWidthWindow *= 10;
+                    parsedWidthWindow += (u32)(digit - 0x30);
                 }
 
                 RV_DEBUG("parsed result: window_width: %u", parsedWidth_window);
-                config->windowWidth = parsedWidth_window;
+                config->windowWidth = parsedWidthWindow;
                 continue;
             }
 
-            StringView wheight_sv  = pdCstrSV("window_height");
-            const char* wheightloc = pdSVFind(wheight_sv, buffer);
-            if(wheightloc && (wheightloc + 15 - buf) < bufsize)
+            StringView  wHeightSV  = pdCstrSV("windowHeight");
+            const char* wHeightloc = pdSVFind(wHeightSV, buffer);
+            if(wHeightloc && (wHeightloc + 15 - buf) < bufsize)
             {
                 for(u32 i = 0; i < bufsize; ++i)
                 {
-                    if(wheightloc + 15 + i - buf > bufsize)
+                    if(wHeightloc + 15 + i - buf > bufsize)
                     {
                         break;
                     }
 
-                    char digit = *(wheightloc + 15 + i);
+                    char digit = *(wHeightloc + 15 + i);
                     if(digit < 0x30 || digit > 0x39)
                     {
                         break;
                     }
-                    parsedHeight_window *= 10;
-                    parsedHeight_window += (u32)(digit - 0x30);
+                    parsedHeightWindow *= 10;
+                    parsedHeightWindow += (u32)(digit - 0x30);
                 }
 
-                RV_DEBUG("parsed result: window_height: %u", parsedHeight_window);
-                config->windowHeight = parsedHeight_window;
+                RV_DEBUG("parsed result: windowHeight: %u", parsedHeightWindow);
+                config->windowHeight = parsedHeightWindow;
                 continue;
             }
         }
@@ -170,19 +170,19 @@ void rvLoadConfig
         RV_WARN("unknown filetype for '%s', default config loaded.", RV_CONFIG_PATH);
     }
 
-    if(!parsedWidth_canvas)
+    if(!parsedWidthCanvas)
     {
         config->canvasWidth = 1280;
     }
-    if(!parsedHeight_canvas)
+    if(!parsedHeightCanvas)
     {
         config->canvasHeight = 720;
     }
-    if(!parsedWidth_window)
+    if(!parsedWidthWindow)
     {
         config->windowWidth = 1920;
     }
-    if(!parsedHeight_window)
+    if(!parsedHeightWindow)
     {
         config->windowHeight = 1080;
     }
