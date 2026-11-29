@@ -11,7 +11,7 @@ EXPORT void _init
     RiverImage *planes
 );
 
-EXPORT int32_t _shutdown
+EXPORT i32 _shutdown
 (
     EngineData *engine
 );

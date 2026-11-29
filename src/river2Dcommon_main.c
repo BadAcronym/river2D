@@ -13,8 +13,8 @@ f_internal void calcDelta
 (
     const RiverTime *time1,
     const RiverTime *time2,
-    i64   *deltaS,
-    i64   *deltaNS
+    i64             *deltaS,
+    i64             *deltaNS
 ){
     if(time1->ns > BILLION)
     {
@@ -26,7 +26,7 @@ f_internal void calcDelta
     }
 
     // uninitialized times
-    if(time1->s == INT64_MIN && time2->s > 0)
+    if(time1->s == I64MIN && time2->s > 0)
     {
         *deltaS = time2->s;
     }
@@ -35,7 +35,7 @@ f_internal void calcDelta
         *deltaS = time2->s - time1->s;
     }
 
-    if(time1->ns == INT64_MIN && time2->ns > 0)
+    if(time1->ns == I64MIN && time2->ns > 0)
     {
         *deltaNS = time2->ns;
     }
