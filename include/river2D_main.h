@@ -1,6 +1,7 @@
 #ifndef RV_HEADER
 #define RV_HEADER
 
+#include "pd_util.h"
 #include "pd_string_view.h"
 
 #include <stdio.h>
@@ -109,10 +110,10 @@
 #define RV_WIN32_EQUALS             0xBB
 #define RV_WIN32_MINUS              0xBD
 
-#define RV_CHANNELS_RGBA            0
-#define RV_CHANNELS_BGRA            1
-#define RV_CHANNELS_RGB             2
-#define RV_CHANNELS_BGR             3
+#define RV_CHANNELS_4               0
+#define RV_CHANNELS_4_FLIP          1
+#define RV_CHANNELS_3               2
+#define RV_CHANNELS_3_FLIP          3
 #define RV_CHANNELS_MAX             3
 
 #define RV_FONT_DEFAULT             0
@@ -452,8 +453,8 @@ rvButtonSettings;
 
 typedef struct rvLoadMapSettings
 {
-    FILE       *file;
-    u16   *tilesize;
+    BinBuffer  *file;
+    u16        *tilesize;
     u32        *mapWidth;
     u32        *mapHeight;
     u08        *mapLayers;
@@ -465,7 +466,7 @@ rvLoadMapSettings;
 typedef struct rvSaveMapSettings
 {
     FILE         *file;
-    u16     tilesize;
+    u16          tilesize;
     u32          mapWidth;
     u32          mapHeight;
     u08          mapLayers;
@@ -485,10 +486,12 @@ extern void rvLoadImage_file
     u08        bitdepth
 );
 
+// will read from `file` into `image` and increment index by the amount of bytes read.
 extern void rvLoadImage_ptr
 (
     EngineData *engine,
-    void       *file,
+    BinBuffer  *file,
+    u64        *index,
     RiverImage *image,
     u08        channels,
     u08        bitdepth

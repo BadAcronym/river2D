@@ -198,8 +198,9 @@ void rvLoadImage_file
     char path_cstr[4096] = {0};
     pdSVCstr(path, path_cstr);
 
-    image->data = imLoadFile(path_cstr, &image->width, &image->height,
-                             channels, bitdepth);
+    u64 bytesRead = 0;
+    image->data = imLoadFile(path_cstr, &image->width, &image->height, channels,
+                             bitdepth, &bytesRead);
     image->path = path;
 
     if(!image->data)
@@ -226,18 +227,25 @@ void rvLoadImage_file
 void rvLoadImage_ptr
 (
     EngineData *engine,
-    void       *file,
+    BinBuffer  *file,
+    u64        *index,
     RiverImage *image,
     u08        channels,
     u08        bitdepth
 ){
-    image->data = imLoadPtr(file, IM_FILE_QOI, &image->width, &image->height,
-                            channels, bitdepth);
+    BinBuffer actual;
+    actual.data = file->data + *index;
+    actual.size = file->size - *index;
+
+    u64 bytesRead = 0;
+    image->data = imLoadPtr(&actual, IM_FILE_QOI, &image->width, &image->height,
+                            channels, bitdepth, &bytesRead);
+
     image->path = pdCstrSV("rvLoadImage_ptr");
 
     if(!image->data)
     {
-        RV_WARN("failed to load image from pointer: %p.", file);
+        RV_WARN("failed to load image from pointer: %p.", file->data);
         writeMissingTexture(image);
         return;
     }
@@ -253,8 +261,11 @@ void rvLoadImage_ptr
                                                   engine->format, 0, 0);
     if(!image->picture)
     {
-        RV_WARN("failed to create XRenderPicture from pointer: %p.", file);
+        RV_WARN("failed to create XRenderPicture from pointer: %p.", file->data);
     }
+
+    // TESTING: what do I actually return? - 1 or flat?
+    *index += bytesRead;
 }
 
 void rvClearImage

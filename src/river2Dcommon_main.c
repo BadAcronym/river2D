@@ -7,6 +7,8 @@
 
 #define BILLION 1000000000
 
+s_global const char header[9] = "r2Dtiles";
+
 f_internal void calcDelta
 (
     const RiverTime *time1,
@@ -287,44 +289,39 @@ TileMap rvLoadTilemap
     }
     if(!set->file)
     {
-        RV_ERROR("file is not open. cannot read from nullptr.");
+        RV_ERROR("file is null. cannot read from nullptr.");
         set->errorcode = RV_ERROR_NULLPTR;
         return (TileMap){0};
     }
 
-    const char header[9] = "r2Dtiles";
-    int byte = 0;
-
-    for(u08 i = 0; i < 8 && ((byte = fgetc(set->file)) != EOF); ++i)
+    u64 index = 0;
+    for(u08 i = 0; i < 8; ++i)
     {
-        if(byte != header[i])
+        if(set->file->data[index++] != header[i])
         {
             set->errorcode = RV_ERROR_INVALID_HEADER;
             return (TileMap){0};
         }
     }
 
-    size elements = 0;
-
-    if(((elements = fread(set->tilesize,  2, 1, set->file)) != 1) ||
-       ((elements = fread(set->mapWidth,  4, 1, set->file)) != 1) ||
-       ((elements = fread(set->mapHeight, 4, 1, set->file)) != 1) ||
-       ((elements = fread(set->mapLayers, 1, 1, set->file)) != 1)
-    ){
-        RV_ERROR("could not validate .rte header.");
-        set->errorcode = RV_ERROR_INVALID_HEADER;
-        return (TileMap){0};
-    }
+    *set->tilesize  = *(u16*)&set->file->data[index];
+    index += 2;
+    *set->mapWidth  = *(u32*)&set->file->data[index];
+    index += 4;
+    *set->mapHeight = *(u32*)&set->file->data[index];
+    index += 4;
+    *set->mapLayers = set->file->data[index++];
 
     if(set->tilesheet->data)
     {
         rvDestroyImage(set->tilesheet);
     }
-    rvLoadImage_ptr(engine, set->file, set->tilesheet, RV_CHANNELS_BGRA, 8);
+
+    rvLoadImage_ptr(engine, set->file, &index, set->tilesheet, RV_CHANNELS_4_FLIP, 8);
 
     if(!set->tilesheet->data)
     {
-        RV_WARN("failed to load tilesheet from pointer: %p", (void*)set->file);
+        RV_WARN("failed to load tilesheet from pointer: %p", (void*)set->file->data);
         set->errorcode = RV_ERROR_LOADIMAGE_PTR;
         return (TileMap){0};
     }
@@ -342,14 +339,14 @@ TileMap rvLoadTilemap
     map.metadata = malloc(maxdatabyte);
     map.indices  = malloc(maxindexbyte);
 
-    for(u64 i = 0; i < maxdatabyte && ((byte = fgetc(set->file)) != EOF); ++i)
+    for(u64 i = 0; i < maxdatabyte; ++i)
     {
-        ((u08*)map.metadata)[i] = (u08)byte;
+        ((u08*)map.metadata)[i] = set->file->data[index++];
     }
 
-    for(u64 i = 0; i < maxindexbyte && ((byte = fgetc(set->file)) != EOF); ++i)
+    for(u64 i = 0; i < maxindexbyte; ++i)
     {
-        ((u08*)map.indices)[i] = (u08)byte;
+        ((u08*)map.indices)[i] = set->file->data[index++];
     }
 
     return map;
@@ -360,7 +357,6 @@ void rvSaveTilemap
     EngineData        *engine,
     rvSaveMapSettings *set
 ){
-    const char header[9] = "r2Dtiles";
     fwrite(header, sizeof(header) - 1, 1, set->file);
 
     size elems = 0;
@@ -377,7 +373,7 @@ void rvSaveTilemap
     rvSyncImage(engine, set->tilesheet, false);
 
     imWritePtr(set->file, set->tilesheet->data, IM_FILE_QOI,
-               set->tilesheet->width, set->tilesheet->height, IM_CHANNELS_BGRA, 8);
+               set->tilesheet->width, set->tilesheet->height, IM_CHANNELS_4_FLIP, 8);
 
     if(!set->metadata)
     {
