@@ -219,7 +219,7 @@ void rvCreateButton
                     (f32)(settings->charsize + settings->spacing) / imgWidth;
     f32 f32Height = (f32)settings->charsize / imgHeight;
 
-    f32 offsetX = (settings->point.x - f32Width / 2.0f)  * (f32)imgWidth;
+    f32 offsetX = (settings->point.x - f32Width  / 2.0f) * (f32)imgWidth;
     f32 offsetY = (settings->point.y - f32Height / 2.0f) * (f32)imgHeight;
 
     if(settings->alignment == RV_ALIGN_TOPLEFT   ||
