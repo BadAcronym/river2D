@@ -4,6 +4,7 @@
 #include "imgsurf_main.h"
 
 #include <stdlib.h>
+#include <memory.h>
 
 #define BILLION 1000000000
 
@@ -304,11 +305,11 @@ TileMap rvLoadTilemap
         }
     }
 
-    *set->tilesize  = *(u16*)&set->file->data[index];
+    memcpy(set->tilesize, &set->file->data[index], 2);
     index += 2;
-    *set->mapWidth  = *(u32*)&set->file->data[index];
+    memcpy(set->mapWidth, &set->file->data[index], 4);
     index += 4;
-    *set->mapHeight = *(u32*)&set->file->data[index];
+    memcpy(set->mapHeight, &set->file->data[index], 4);
     index += 4;
     *set->mapLayers = set->file->data[index++];
 
@@ -332,7 +333,7 @@ TileMap rvLoadTilemap
 
     u64 maxdatabyte  = sheetW * sheetH * sizeof(TileMetadata);
     u64 maxindexbyte = *set->mapLayers * *set->mapWidth * *set->mapHeight *
-                           sizeof(TileIndex);
+                       sizeof(TileIndex);
 
     TileMap map = {0};
 
