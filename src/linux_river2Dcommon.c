@@ -264,7 +264,6 @@ void rvLoadImage_ptr
         RV_WARN("failed to create XRenderPicture from pointer: %p.", file->data);
     }
 
-    // TESTING: what do I actually return? - 1 or flat?
     *index += bytesRead;
 }
 

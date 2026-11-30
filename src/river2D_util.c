@@ -74,7 +74,7 @@ void rvLoadConfig
                     parsedWidthCanvas += (u32)(digit - 0x30);
                 }
 
-                RV_DEBUG("parsed result: canvasWidth: %u", parsedWidth_canvas);
+                RV_DEBUG("parsed result: canvasWidth: %u", parsedWidthCanvas);
                 config->canvasWidth = parsedWidthCanvas;
                 continue;
             }
@@ -124,7 +124,7 @@ void rvLoadConfig
                     parsedWidthWindow += (u32)(digit - 0x30);
                 }
 
-                RV_DEBUG("parsed result: window_width: %u", parsedWidth_window);
+                RV_DEBUG("parsed result: window_width: %u", parsedWidthWindow);
                 config->windowWidth = parsedWidthWindow;
                 continue;
             }
