@@ -6,10 +6,6 @@
 
 #include <stdio.h>
 
-#define bool  _Bool
-#define true  1
-#define false 0
-
 #define v_persistent  static
 #define s_global      static
 #define f_internal    static
