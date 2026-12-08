@@ -596,17 +596,17 @@ AsciiKey rvProcessXKey
     EngineData *engine,
     XEvent     *event
 ){
-    KeySym sym_key = engine->xkbcodeToKeysym(engine->display,
-                                             (KeyCode)event->xkey.keycode, 0, 0);
+    KeySym symKey = engine->xkbcodeToKeysym(engine->display,
+                                            (KeyCode)event->xkey.keycode, 0, 0);
 
-    KeySym sym_raw = engine->xkbcodeToKeysym(engine->display,
-                                             (KeyCode)event->xkey.keycode, 0,
-                                             event->xkey.state & ShiftMask);
+    KeySym symRaw = engine->xkbcodeToKeysym(engine->display,
+                                            (KeyCode)event->xkey.keycode, 0,
+                                            event->xkey.state & ShiftMask);
 
     return(AsciiKey)
     {
-        .key = xkeyToAscii(engine, sym_key),
-        .raw = xkeyToAscii(engine, sym_raw)
+        .key = xkeyToAscii(engine, symKey),
+        .raw = xkeyToAscii(engine, symRaw)
     };
 }
 

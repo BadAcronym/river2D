@@ -584,7 +584,7 @@ extern void rvResolveFunctions
 (
     EngineData *engine,
     StringView libpath,
-    u08    renderer
+    u08        renderer
 );
 
 #ifdef BUILD_LINUX
@@ -598,8 +598,8 @@ extern AsciiKey rvProcessXKey
 #ifdef BUILD_WINDOWS
 extern AsciiKey rvProcessWin32Key
 (
-    WPARAM  wParam,
-    u08 ascii
+    WPARAM wParam,
+    u08    ascii
 );
 #endif
 
