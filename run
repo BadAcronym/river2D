@@ -96,7 +96,7 @@ function compile()
     ar rcs ./bin/$build/libriver2Dcommon.a datasurf_algo_deflate.o datasurf_zlib.o \
         imgsurf_format_bmp.o imgsurf_format_png.o imgsurf_format_qoi.o imgsurf_main.o \
         river2D_util.o pd_string_view.o pd_util.o river2D_common.o \
-        linux_river2Dcommon.o linux_pd_path.o
+        linux_river2D_common.o linux_pd_path.o
     if [[ $? != 0 ]]
     then
         echo -e "\033[31m\nERROR: ar failed to create static library.\n\033[0m"
