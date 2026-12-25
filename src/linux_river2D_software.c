@@ -271,7 +271,7 @@ void loadText
 (
     EngineData *engine,
     RiverImage *image,
-    StringView *sv,
+    StringView sv,
     u08        font,
     u16        charsize,
     u32        spacing,
@@ -290,7 +290,7 @@ void loadText
         return;
     }
 
-    u32 minTextWidth = (charsize + spacing) * (u32)sv->size;
+    u32 minTextWidth = (charsize + spacing) * (u32)sv.size;
 
     if(image->width < minTextWidth || image->height < charsize)
     {
@@ -319,9 +319,9 @@ void loadText
     for(u32 i = 0; i < imageChars; ++i)
     {
         char character = 0x20;
-        if(i < sv->size && sv->data[i])
+        if(i < sv.size && sv.data[i])
         {
-            character = sv->data[i];
+            character = sv.data[i];
         }
 
         u32 charBigX = (u32)(character - 0x21) * charsize % fontImgWidth;

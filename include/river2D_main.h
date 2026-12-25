@@ -313,8 +313,8 @@ typedef struct EngineData
     void    (*bltBuffer)      (struct EngineData *engine);
 
     void    (*loadText)       (struct EngineData *engine,    RiverImage *image,
-                               StringView        *sv,        u08        font,
-                               u16          charsize,   u32        spacing,
+                               StringView        sv,         u08        font,
+                               u16               charsize,   u32        spacing,
                                u32               offsetX,    u32        offsetY);
 
     void    (*compositeImage) (struct EngineData *engine,    RiverImage *src,
@@ -660,7 +660,7 @@ extern void rvBltBuffer
 typedef struct rvLoadTextSettings
 {
     RiverImage *image;
-    StringView *sv;
+    StringView sv;
     u08        font;
     u16        charsize;
     u32        spacing;

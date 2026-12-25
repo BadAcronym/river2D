@@ -266,7 +266,6 @@ void rvDestroyImage
 ){
     if(!image)
     {
-        RV_WARN("No image to free.");
         return;
     }
 

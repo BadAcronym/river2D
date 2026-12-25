@@ -169,7 +169,7 @@ void _loadText
 (
     EngineData *engine,
     RiverImage *image,
-    StringView *sv,
+    StringView sv,
     u08        font,
     u16        charsize,
     u32        spacing,

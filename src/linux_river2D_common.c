@@ -195,17 +195,18 @@ void rvLoadImage_file
     u08        channels,
     u08        bitdepth
 ){
-    char path_cstr[4096] = {0};
-    pdSVCstr(path, path_cstr);
+    char pathCstr[4096] = {0};
+    pdSVCstr(path, pathCstr);
 
     u64 bytesRead = 0;
-    image->data = imLoadFile(path_cstr, &image->width, &image->height, channels,
+    image->data = imLoadFile(pathCstr, &image->width, &image->height, channels,
                              bitdepth, &bytesRead);
-    image->path = path;
+
+    image->path = pdSVCpy(path);
 
     if(!image->data)
     {
-        RV_WARN("failed to load image from file: '%s'.", path_cstr);
+        RV_WARN("failed to load image from file: '%s'.", pathCstr);
         writeMissingTexture(image);
         return;
     }
@@ -220,7 +221,7 @@ void rvLoadImage_file
                                                   engine->format, 0, 0);
     if(!image->picture)
     {
-        RV_WARN("failed to create XRenderPicture from file: '%s'.", path_cstr);
+        RV_WARN("failed to create XRenderPicture from file: '%s'.", pathCstr);
     }
 }
 

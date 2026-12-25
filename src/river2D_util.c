@@ -259,7 +259,7 @@ void rvCreateButton
 
     rvLoadTextSettings set = {0};
     set.image    = settings->img;
-    set.sv       = settings->name;
+    set.sv       = *settings->name;
     set.font     = settings->font;
     set.spacing  = settings->spacing;
     set.charsize = settings->charsize;
