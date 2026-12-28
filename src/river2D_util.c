@@ -7,6 +7,12 @@
 
 #define bufsize 32
 
+s_global StringView fpsIdent          = { .data = "showFPS",      .size = 7  };
+s_global StringView canvasWidthIdent  = { .data = "canvasWidth",  .size = 11 };
+s_global StringView canvasHeightIdent = { .data = "canvasHeight", .size = 12 };
+s_global StringView windowWidthIdent  = { .data = "windowWidth",  .size = 11 };
+s_global StringView windowHeightIdent = { .data = "windowHeight", .size = 12 };
+
 void rvLoadConfig
 (
     RiverConfig *config
@@ -40,8 +46,7 @@ void rvLoadConfig
             buffer.data = buf;
             buffer.size = bufsize;
 
-            StringView  fpsSV  = pdCstrSV("showFPS");
-            const char* fpsloc = pdSVFind(fpsSV, buffer);
+            const char* fpsloc = pdSVFind(fpsIdent, buffer);
             if(fpsloc)
             {
                 bool foundShowFps = *(fpsloc + 9) == '1' || *(fpsloc + 9) == 't';
@@ -54,8 +59,7 @@ void rvLoadConfig
                 continue;
             }
 
-            StringView  cWidthSV  = pdCstrSV("canvas_width");
-            const char* cWidthloc = pdSVFind(cWidthSV, buffer);
+            const char* cWidthloc = pdSVFind(canvasWidthIdent, buffer);
             if(cWidthloc)
             {
                 for(u32 i = 0; i < bufsize; ++i)
@@ -79,8 +83,7 @@ void rvLoadConfig
                 continue;
             }
 
-            StringView  cHeightSV  = pdCstrSV("canvasHeight");
-            const char* cHeightloc = pdSVFind(cHeightSV, buffer);
+            const char* cHeightloc = pdSVFind(canvasHeightIdent, buffer);
             if(cHeightloc)
             {
                 for(u32 i = 0; i < bufsize; ++i)
@@ -104,8 +107,7 @@ void rvLoadConfig
                 continue;
             }
 
-            StringView  wWidthSV  = pdCstrSV("windowWidth");
-            const char* wWidthloc = pdSVFind(wWidthSV, buffer);
+            const char* wWidthloc = pdSVFind(windowWidthIdent, buffer);
             if(wWidthloc && (wWidthloc + 14 - buf) < bufsize)
             {
                 for(u32 i = 0; i < bufsize; ++i)
@@ -124,13 +126,12 @@ void rvLoadConfig
                     parsedWidthWindow += (u32)(digit - 0x30);
                 }
 
-                RV_DEBUG("parsed result: window_width: %u", parsedWidthWindow);
+                RV_DEBUG("parsed result: windowWidth: %u", parsedWidthWindow);
                 config->windowWidth = parsedWidthWindow;
                 continue;
             }
 
-            StringView  wHeightSV  = pdCstrSV("windowHeight");
-            const char* wHeightloc = pdSVFind(wHeightSV, buffer);
+            const char* wHeightloc = pdSVFind(windowHeightIdent, buffer);
             if(wHeightloc && (wHeightloc + 15 - buf) < bufsize)
             {
                 for(u32 i = 0; i < bufsize; ++i)

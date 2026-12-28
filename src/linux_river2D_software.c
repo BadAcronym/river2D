@@ -249,14 +249,14 @@ void bltBuffer
 (
     EngineData *engine
 ){
-    f32 x_s = (f32)engine->backbuffer.width  / (f32)engine->config.windowWidth;
-    f32 y_s = (f32)engine->backbuffer.height / (f32)engine->config.windowHeight;
+    f32 xS = (f32)engine->backbuffer.width  / (f32)engine->config.windowWidth;
+    f32 yS = (f32)engine->backbuffer.height / (f32)engine->config.windowHeight;
 
     XTransform transform =
     {{
-        {XDoubleToFixed(x_s),                   0,                   0},
-        {                  0, XDoubleToFixed(y_s),                   0},
-        {                  0,                   0, XDoubleToFixed(1.0)}
+        {XDoubleToFixed(xS),                  0,                    0},
+        {                 0, XDoubleToFixed(yS),                    0},
+        {                 0,                  0, XDoubleToFixed(1.0f)}
     }};
     engine->xRenderSetPicTrans(engine->display, engine->backbuffer.picture, &transform);
     engine->xRenderSetPicFilter(engine->display, engine->backbuffer.picture,
