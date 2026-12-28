@@ -49,7 +49,8 @@ void rvLoadConfig
             const char* fpsloc = pdSVFind(fpsIdent, buffer);
             if(fpsloc)
             {
-                bool foundShowFps = *(fpsloc + 9) == '1' || *(fpsloc + 9) == 't';
+                bool foundShowFps = *(fpsloc + fpsIdent.size + 2) == '1' ||
+                                    *(fpsloc + fpsIdent.size + 2) == 't';
                 if(!foundShowFps)
                 {
                     continue;
@@ -64,12 +65,12 @@ void rvLoadConfig
             {
                 for(u32 i = 0; i < bufsize; ++i)
                 {
-                    if(cWidthloc + 14 + i - buf > bufsize)
+                    if(cWidthloc + canvasWidthIdent.size + 2 + i - buf > bufsize)
                     {
                         break;
                     }
 
-                    char digit = *(cWidthloc + 14 + i);
+                    char digit = *(cWidthloc + canvasWidthIdent.size + 2 + i);
                     if(digit < 0x30 || digit > 0x39)
                     {
                         break;
@@ -88,12 +89,12 @@ void rvLoadConfig
             {
                 for(u32 i = 0; i < bufsize; ++i)
                 {
-                    if(cHeightloc + 15 + i - buf > bufsize)
+                    if(cHeightloc + canvasHeightIdent.size + 2 + i - buf > bufsize)
                     {
                         break;
                     }
 
-                    char digit = *(cHeightloc + 15 + i);
+                    char digit = *(cHeightloc + canvasHeightIdent.size + 2 + i);
                     if(digit < 0x30 || digit > 0x39)
                     {
                         break;
@@ -108,16 +109,16 @@ void rvLoadConfig
             }
 
             const char* wWidthloc = pdSVFind(windowWidthIdent, buffer);
-            if(wWidthloc && (wWidthloc + 14 - buf) < bufsize)
+            if(wWidthloc && (wWidthloc + windowWidthIdent.size + 2 - buf) < bufsize)
             {
                 for(u32 i = 0; i < bufsize; ++i)
                 {
-                    if(wWidthloc + 14 + i - buf > bufsize)
+                    if(wWidthloc + windowWidthIdent.size + 2 + i - buf > bufsize)
                     {
                         break;
                     }
 
-                    char digit = *(wWidthloc + 14 + i);
+                    char digit = *(wWidthloc + windowWidthIdent.size + 2 + i);
                     if(digit < 0x30 || digit > 0x39)
                     {
                         break;
@@ -132,16 +133,16 @@ void rvLoadConfig
             }
 
             const char* wHeightloc = pdSVFind(windowHeightIdent, buffer);
-            if(wHeightloc && (wHeightloc + 15 - buf) < bufsize)
+            if(wHeightloc && (wHeightloc + windowHeightIdent.size + 2 - buf) < bufsize)
             {
                 for(u32 i = 0; i < bufsize; ++i)
                 {
-                    if(wHeightloc + 15 + i - buf > bufsize)
+                    if(wHeightloc + windowHeightIdent.size + 2 + i - buf > bufsize)
                     {
                         break;
                     }
 
-                    char digit = *(wHeightloc + 15 + i);
+                    char digit = *(wHeightloc + windowHeightIdent.size + 2 + i);
                     if(digit < 0x30 || digit > 0x39)
                     {
                         break;
