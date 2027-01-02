@@ -202,6 +202,27 @@ void rvLoadImage_file
     image->data = imLoadFile(pathCstr, &image->width, &image->height, channels,
                              bitdepth, &bytesRead);
 
+    if(channels == RV_CHANNELS_3 || channels == RV_CHANNELS_3_FLIP)
+    {
+        u08 *new = malloc(image->width * image->height * 4);
+
+        for(u32 y = 0; y < image->height; ++y)
+        {
+            for(u32 x = 0; x < image->width; ++x)
+            {
+                u64 newOfs = (y * image->width + x) * 4;
+                u64 oldOfs = (y * image->width + x) * 3;
+                new[newOfs + 0] = image->data[oldOfs + 0];
+                new[newOfs + 1] = image->data[oldOfs + 1];
+                new[newOfs + 2] = image->data[oldOfs + 2];
+                new[newOfs + 3] = 255;
+            }
+        }
+
+        free(image->data);
+        image->data = new;
+    }
+
     image->path = pdSVCpy(path);
 
     if(!image->data)
